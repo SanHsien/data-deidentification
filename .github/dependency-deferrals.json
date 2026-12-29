@@ -1,0 +1,29 @@
+{
+  "$comment": "每月依賴檢查用：已經看過、但這次不升的上游宣告。deferredLatest 記下當時審視的版本，npm 一超過它就自動恢復提醒。",
+  "deferrals": {
+    "jsdom": {
+      "deferredLatest": "31.3.0",
+      "reviewed": "2026-12-29",
+      "revisit": "2027-01-29",
+      "reason": "Upstream-owned package.json floor (^29.1.1); major bump to 31.3.0 not yet tested against the full Vitest suite in this fork."
+    },
+    "pdfjs-dist": {
+      "deferredLatest": "6.5.438",
+      "reviewed": "2026-12-29",
+      "revisit": "2027-01-29",
+      "reason": "Upstream-owned package.json floor (^4.10.38); major bump to 6.5.438 involves breaking PDF worker changes and has not yet been tested."
+    },
+    "puppeteer-core": {
+      "deferredLatest": "26.3.0",
+      "reviewed": "2026-12-29",
+      "revisit": "2027-01-29",
+      "reason": "Upstream-owned package.json floor (^25.9.0); major bump to 26.3.0 not yet verified."
+    },
+    "vitest": {
+      "deferredLatest": "5.1.2",
+      "reviewed": "2026-12-29",
+      "revisit": "2027-01-29",
+      "reason": "Upstream-owned package.json floor (^4.1.11); major bump to 5.1.2 not yet verified."
+    }
+  }
+}

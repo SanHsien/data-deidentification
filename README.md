@@ -1,5 +1,7 @@
 # 文件去識別化工具
 
+> **Fork 資訊**：本 repo fork 自 [`dean9703111/data-deidentification`](https://github.com/dean9703111/data-deidentification)（MIT License），採 Windows-first 維護（差異見 [`FORK.md`](FORK.md)）。[English Summary](README.en.md)
+
 [![CI & Deploy](https://github.com/dean9703111/data-deidentification/actions/workflows/deploy.yml/badge.svg)](https://github.com/dean9703111/data-deidentification/actions/workflows/deploy.yml)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2f6fed?logo=github)](https://deanlin.net/data-deidentification/)
 [![Tests](https://img.shields.io/badge/tests-372%20passing-2e9e5b)](#測試與品質)
@@ -326,7 +328,7 @@ PDF 依原始座標逐頁排版（下圖 1 頁碼、2 頁面），表格與版�
 | 掃描文件 | 掃描 PDF | 5 頁純影像（需辨識）：中文信函（含手寫批註與機房照片）、藍筆手寫的會員申請表、橫式名冊表格、英文 Invoice（品項金額表、產品照片）、中英雙語名片；模擬掃描的灰階／彩色、輕微傾斜與紙張底色 | [scanned.pdf](https://deanlin.net/data-deidentification/samples/scanned.pdf) |
 | 還原體驗 | Word + CSV | 已去識別化的契約書與其編碼表（在「還原」頁籤載入） | [contract.deid.docx](https://deanlin.net/data-deidentification/samples/contract.deid.docx)、[contract.mapping.csv](https://deanlin.net/data-deidentification/samples/contract.mapping.csv) |
 
-更多情境（人工調整、錯誤 CSV、自訂規則、格式邊界）的範例在 `examples/`，說明見 [examples/README.md](examples/README.md)；`npm run examples` 可重新產生全部範例。
+更多情境（人工調整、錯誤 CSV、自訂規則、格式邊界）的範例在 `examples/`（原連結 `examples/README.md` 上游未附）；`npm run examples` 可重新產生全部範例。
 
 ## 開發
 

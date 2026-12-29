@@ -2,3 +2,11 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Fork maintenance
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+upstream-review-report.md
+dependency-freshness-report.md

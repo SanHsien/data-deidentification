@@ -1,0 +1,9 @@
+---
+description: PR、push、release 只打 SanHsien/data-deidentification
+alwaysApply: true
+---
+
+- PR、push、release 一律指向 `SanHsien/data-deidentification`。
+- `gh` 在 fork clone 的預設 repo 是上游 `dean9703111/data-deidentification`，裸跑 `gh pr create` 會誤開到上游。每個 clone 先跑一次 `gh repo set-default SanHsien/data-deidentification`。
+- 開 PR 明寫 `--repo SanHsien/data-deidentification --base <分支> --head <分支>`，並讀輸出的 URL 確認 owner。
+- 唯一例外：維護者在當次對話明確要求回貢上游。「fork 一份」「建開發環境」「比照其他 repo」都不是同意。
