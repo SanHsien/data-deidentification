@@ -47,12 +47,24 @@ class ForkContractTest(unittest.TestCase):
             root = Path(tmp)
             (root / "target.md").write_text("# Target\n", encoding="utf-8")
             good = root / "good.md"
-            good.write_text("[ok](target.md) [ext](https://example.com) [sec](#h)\n", encoding="utf-8")
+            good.write_text(
+                "[ok](target.md) [ext](https://example.com) [sec](#h)\n"
+                "```markdown\n[fake](missing.md)\n```\n",
+                encoding="utf-8",
+            )
             self.assertEqual(mod.check_document(good, root), [])
             bad = root / "bad.md"
-            bad.write_text("[miss](none.md) [esc](../out.md)\n", encoding="utf-8")
+            bad.write_text("[miss](none.md) [esc](../out.md) ![img](nope.png)\n", encoding="utf-8")
             problems = mod.check_document(bad, root)
-            self.assertEqual(len(problems), 2)
+            self.assertEqual(len(problems), 3)
+
+    def test_check_links_main_passes_on_valid_temp_repo(self) -> None:
+        mod = _load_tool("check_links")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("[ref](other.md)\n", encoding="utf-8")
+            (root / "other.md").write_text("# Other\n", encoding="utf-8")
+            self.assertEqual(mod.main(root), 0)
 
     def test_check_divergence_enforces_exact_registry_and_5_columns(self) -> None:
         mod = _load_tool("check_divergence")

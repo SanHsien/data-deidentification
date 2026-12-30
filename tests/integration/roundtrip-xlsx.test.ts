@@ -229,4 +229,19 @@ describe('xlsx round trip', () => {
     });
     await expect(parseXlsx(file)).rejects.toThrow(/Excel/);
   });
+
+  it('escapes single and double quotes in sheet names without breaking XML parsing', async () => {
+    const sheetName = '個案"清單"\'A\'';
+    const spec: XlsxSpec = {
+      sheets: [{ name: sheetName, rows: [[{ inline: 'quote-escape-ok' }]] }],
+    };
+    const bytes = await buildXlsx(spec);
+    const doc = await parseXlsx(toXlsxFile(bytes, 'quotes.xlsx'));
+
+    expect(doc.text).toContain('quote-escape-ok');
+    expect(doc.layout?.kind).toBe('xlsx');
+    if (doc.layout?.kind === 'xlsx') {
+      expect(doc.layout.sheets[0]?.name).toBe(sheetName);
+    }
+  });
 });
