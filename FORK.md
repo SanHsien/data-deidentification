@@ -14,4 +14,4 @@
 | `.github/workflows/deploy.yml` | 修改 | 改為僅 `workflow_dispatch` 手動觸發，避免 fork 推送時對未啟用 Pages 部署失敗 |
 | `README.md` | 微調 | 頂部加上 fork 資訊與英文摘要連結，保留上游正文 |
 | `.gitignore` | 微調 | 附加維護快取與報告檔忽略規則 |
-| `AGENTS.md`、`FORK.md`、`NOTICE.md`、`ROADMAP.md`、`CONTRIBUTING.md`、`SECURITY.md`、`REVIEW.md`、`README.en.md`、`docs/{DECISIONS,DEVELOPMENT,UPSTREAM,DIVERGENCE}.md`、`tools/`、`tests_fork/`、`.cursor/`、`.github/` | 新增 | 艦隊標準維護骨架與 Windows CI |
+| `AGENTS.md`、`FORK.md`、`NOTICE.md`、`ROADMAP.md`、`CONTRIBUTING.md`、`SECURITY.md`、`REVIEW.md`、`CODE_OF_CONDUCT.md`、`README.en.md`、`.gitattributes`、`.editorconfig`、`pyproject.toml`、`docs/{DECISIONS,DEVELOPMENT,UPSTREAM,DIVERGENCE}.md`、`tools/`、`tests_fork/`、`.cursor/`、`.github/`（含 `ISSUE_TEMPLATE/config.yml` 與 `pull_request_template.md`） | 新增 | 艦隊標準維護骨架、分岔登記檢查與 Windows CI |
