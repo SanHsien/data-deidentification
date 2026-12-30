@@ -16,7 +16,6 @@
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 評估升版 `jsdom`、`pdfjs-dist`、`puppeteer-core`、`vitest` 等 major 依賴 | `.github/dependency-deferrals.json` 到期（2027-01-29）或 npm 超過 `deferredLatest` | `npm test`（372 tests）與 `npm run build` 在 Windows 全綠後再移除 deferral／ignore | 維護者 | `.github/dependency-deferrals.json` |
-| 檢查 `npm audit` 報告的既有上游相依漏洞 | 決定在本 fork 主動修補或等上游更新 | 更新後 `npm test` 與 `npm run build` 全綠 | 維護者 | `REVIEW.md` |
 
 ## 刻意不做
 
